@@ -44,7 +44,7 @@ Commands never leave your client. Settings are saved to `config/nightfall.json`.
 **Render** Fullbright, ESP, XRay, Zoom, Radar, HUD
 **Player** AutoRespawn, AutoTool, AutoEat, ChestStealer, Scaffold, Nuker
 **Misc** AntiAFK, ChatSuffix
-**Donut SMP** (Right Ctrl, not on the main ClickGUI) StashFinder, OreMiner, PlayerGlow, VisualRange, Nearby, CoordHud, HealthWarn, AutoArmor, Replenish, AutoGap, AutoFish, DonutSell, RtpInfo, SafeWalk, Parkour, AntiVoid
+**Donut SMP** (Right Ctrl, not on the main ClickGUI) StashFinder, OreMiner, PlayerGlow, VisualRange, Nearby, CoordHud, HealthWarn, AutoArmor, Replenish, AutoGap, AutoFish, DonutSell, RtpInfo, SafeWalk, Parkour, AntiVoid, SmartOffhand, AutoLog, DeathCoords, ArmorWarn, PvpHud, JunkDrop, CropFarm, ItemGlow, VillagerGlow, BoatFly, SpawnerMiner, CrystalBreak, Surround, WebTrap, AutoMlg, XpThrow, TimeHud, Waypoint
 
 Not included on purpose: server-crash and packet-exploit modules.
 Not included because they need render or movement hooks I couldn't verify offline: Freecam, Tracers, NoSlow, FastPlace, Timer.
