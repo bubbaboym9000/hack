@@ -6,7 +6,9 @@ import com.nightfall.core.ConfigManager;
 import com.nightfall.core.Module;
 import com.nightfall.core.ModuleManager;
 import com.nightfall.gui.ClickGuiScreen;
+import com.nightfall.gui.DonutGuiScreen;
 import com.nightfall.modules.CombatModules;
+import com.nightfall.modules.DonutModules;
 import com.nightfall.modules.MiscModules;
 import com.nightfall.modules.MovementModules;
 import com.nightfall.modules.PlayerModules;
@@ -30,6 +32,7 @@ public class NightfallClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("Nightfall");
 
     public static KeyMapping guiKey;
+    public static KeyMapping donutKey;
 
     @Override
     @SuppressWarnings("deprecation")
@@ -41,9 +44,8 @@ public class NightfallClient implements ClientModInitializer {
         RenderModules.register(modules);
         PlayerModules.register(modules);
         MiscModules.register(modules);
+        DonutModules.register(modules);
 
-        // One Controls category; every module gets an unbound toggle key you can set in
-        // Options > Controls > Key Binds > Nightfall.
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(MOD_ID, "modules"));
 
@@ -51,6 +53,12 @@ public class NightfallClient implements ClientModInitializer {
                 "key.nightfall.gui",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
+                category));
+
+        donutKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.nightfall.donut",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_CONTROL,
                 category));
 
         for (Module m : modules.all()) {
@@ -69,13 +77,17 @@ public class NightfallClient implements ClientModInitializer {
                     client.setScreen(new ClickGuiScreen());
                 }
             }
+            while (donutKey.consumeClick()) {
+                if (client.screen == null && client.player != null) {
+                    client.setScreen(new DonutGuiScreen());
+                }
+            }
             modules.tick(client);
         });
 
         HudRenderCallback.EVENT.register((graphics, delta) ->
                 modules.renderHud(graphics, net.minecraft.client.Minecraft.getInstance()));
 
-        // Returning false cancels the message, so ".commands" never reach the server.
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> !CommandManager.handle(message));
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> ConfigManager.save());
