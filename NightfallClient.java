@@ -9,6 +9,7 @@ import com.nightfall.gui.ClickGuiScreen;
 import com.nightfall.gui.DonutGuiScreen;
 import com.nightfall.modules.CombatModules;
 import com.nightfall.modules.DonutModules;
+import com.nightfall.modules.DonutMore;
 import com.nightfall.modules.MiscModules;
 import com.nightfall.modules.MovementModules;
 import com.nightfall.modules.PlayerModules;
@@ -45,6 +46,7 @@ public class NightfallClient implements ClientModInitializer {
         PlayerModules.register(modules);
         MiscModules.register(modules);
         DonutModules.register(modules);
+        DonutMore.register(modules);
 
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(MOD_ID, "modules"));
