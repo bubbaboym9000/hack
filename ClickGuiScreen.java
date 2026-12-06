@@ -10,15 +10,12 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 /**
  * One panel per category. Left click a module to toggle it, right click to expand its settings.
  * Click a setting to change it (left = next / up, right = previous / down).
- * Donut SMP modules live on DonutGuiScreen and are not drawn here.
  */
 public class ClickGuiScreen extends Screen {
     private static final int PANEL_W = 112;
@@ -46,19 +43,9 @@ public class ClickGuiScreen extends Screen {
         return false;
     }
 
-    private static List<Category> shown() {
-        List<Category> list = new ArrayList<>();
-        for (Category category : Category.values()) {
-            if (category != Category.DONUT) {
-                list.add(category);
-            }
-        }
-        return list;
-    }
-
     private void layout(RowVisitor visitor) {
-        List<Category> categories = shown();
-        int total = categories.size() * PANEL_W + (categories.size() - 1) * GAP;
+        Category[] categories = Category.values();
+        int total = categories.length * PANEL_W + (categories.length - 1) * GAP;
         int x = (this.width - total) / 2;
 
         for (Category category : categories) {
@@ -84,7 +71,7 @@ public class ClickGuiScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
 
-        g.drawCenteredString(this.font, "Nightfall  -  left click: toggle / change   right click: settings   Right Ctrl: Donut",
+        g.drawCenteredString(this.font, "Nightfall  -  left click: toggle / change   right click: settings",
                 this.width / 2, 8, 0xFFB388FF);
 
         final String[] hovered = {null};

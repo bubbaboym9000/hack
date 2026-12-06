@@ -5,8 +5,7 @@ public enum Category {
     MOVEMENT("Movement"),
     RENDER("Render"),
     PLAYER("Player"),
-    MISC("Misc"),
-    DONUT("Donut SMP");
+    MISC("Misc");
 
     public final String label;
 
